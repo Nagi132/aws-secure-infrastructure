@@ -1,3 +1,10 @@
+terraform {
+  required_providers {
+    aws = {
+      source = "hashicorp/aws"
+    }
+  }
+}
 
 resource "aws_subnet" "main" {
   for_each = var.subnets
@@ -58,4 +65,16 @@ resource "aws_route_table_association" "main" {
   subnet_id = aws_subnet.main[each.key].id
 
   route_table_id = each.value.tier == "public" ? aws_route_table.public.id : aws_route_table.private.id
+}
+
+resource "aws_vpc" "main" {
+  cidr_block           = var.vpc_cidr
+  enable_dns_support   = true
+  enable_dns_hostnames = true
+
+  tags = {
+    Name        = "${var.project_name}-vpc"
+    Environment = "Lab"
+    ManagedBy   = "Terraform"
+  }
 }

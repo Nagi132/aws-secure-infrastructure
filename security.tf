@@ -2,7 +2,7 @@
 resource "aws_security_group" "private_workload" {
   name        = "${var.project_name}-private-workload-sg"
   description = "Security group for private workloads"
-  vpc_id      = aws_vpc.main.id
+  vpc_id      = module.network.vpc_id
 
   tags = {
     Name        = "${var.project_name}-private-workload-sg"

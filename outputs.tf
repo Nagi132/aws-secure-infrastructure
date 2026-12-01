@@ -1,21 +1,17 @@
 
 output "vpc_id" {
   description = "ID of the deployed VPC"
-  value       = aws_vpc.main.id
+  value       = module.network.vpc_id
 }
 
 output "vpc_cidr" {
   description = "CIDR block of the deployed VPC"
-  value       = aws_vpc.main.cidr_block
+  value       = module.network.vpc_cidr
 }
 
 output "subnet_ids" {
   description = "IDs of all deployed subnets"
-
-  value = {
-    for name, subnet in aws_subnet.main :
-    name => subnet.id
-  }
+  value       = module.network.subnet_ids
 }
 
 output "s3_endpoint_id" {
