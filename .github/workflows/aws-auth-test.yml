@@ -1,0 +1,24 @@
+
+name: AWS Authentication Test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  authenticate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Authenticate to AWS
+        uses: aws-actions/configure-aws-credentials@v6.3.1
+        with:
+          role-to-assume: arn:aws:iam::522924721676:role/secure-lab-github-actions-role
+          aws-region: us-east-1
+          role-session-name: GitHubActionsTest
+
+      - name: Verify AWS identity
+        run: aws sts get-caller-identity
