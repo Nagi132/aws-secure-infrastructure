@@ -8,3 +8,6 @@ crash.log
 crash.*.log
 .env
 .env.*
+lambda.zip
+__pycache__/
+.vscode/
