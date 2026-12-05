@@ -78,3 +78,16 @@ resource "aws_vpc" "main" {
     ManagedBy   = "Terraform"
   }
 }
+
+resource "aws_default_security_group" "main" {
+  vpc_id = aws_vpc.main.id
+
+  ingress = []
+  egress  = []
+
+  tags = {
+    Name        = "${var.project_name}-default-deny-sg"
+    Environment = "Lab"
+    ManagedBy   = "Terraform"
+  }
+}
