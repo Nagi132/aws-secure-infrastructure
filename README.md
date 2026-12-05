@@ -1,6 +1,6 @@
 # AWS Secure Infrastructure with Terraform
 
-A personal cloud security and Infrastructure as Code (IaC) project that provisions an event-driven, VPC-connected file-processing application on AWS. The focus is on network controls, workload identity, secure state management, and automated infrastructure validation rather than application complexity.
+A personal project exploring AWS infrastructure, cloud security, and DevSecOps using Terraform and GitHub Actions. It includes a serverless file-processing application, private networking, IAM access controls, and automated security scanning.
 
 ## Architecture
 
